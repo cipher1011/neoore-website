@@ -1,0 +1,44 @@
+﻿@{
+    var code = ViewData["StatusCode"] as int? ?? 500;
+    var title = code switch
+    {
+        404 => "Page Not Found",
+        429 => "Too Many Requests",
+        500 => "Something Went Wrong",
+        _   => "Unexpected Error"
+    };
+    var message = code switch
+    {
+        404 => "The page you're looking for doesn't exist or has been moved.",
+        429 => "You've submitted too many enquiries in a short time. Please wait a few minutes and try again.",
+        500 => "We're experiencing a temporary issue. Please try again shortly, or contact us directly on WhatsApp.",
+        _   => "An unexpected error occurred."
+    };
+    ViewData["Title"] = title;
+}
+
+<section class="neoore-page-hero">
+    <div class="neoore-page-hero-overlay"></div>
+    <div class="neoore-container neoore-page-hero-content">
+        <span class="neoore-page-hero-badge">Error @code</span>
+        <h1>@title</h1>
+        <p>@message</p>
+    </div>
+</section>
+
+<section class="neoore-section">
+    <div class="neoore-container" style="text-align: center; max-width: 640px;">
+        <p style="font-size: 1.05rem; color: var(--neoore-darkgrey); margin-bottom: 2rem;">
+            You can return to the home page, browse our training services, or reach us directly on WhatsApp.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/" class="neoore-btn neoore-btn-navy">Back to Home</a>
+            <a href="/contact" class="neoore-btn neoore-btn-primary">Contact Us</a>
+            <a href="https://wa.me/2763001060?text=Hello%20Neoore%2C%20I%20need%20help%20with%20your%20website."
+               class="neoore-btn neoore-btn-whatsapp"
+               target="_blank" rel="noopener">
+                WhatsApp Us
+            </a>
+        </div>
+    </div>
+</section>

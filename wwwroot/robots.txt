@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block common non-content paths
+Disallow: /Home/Error
+Disallow: /contact/submit
+
+# Sitemap location
+Sitemap: https://neooretraining.co.za/sitemap.xml

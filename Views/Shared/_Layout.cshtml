@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    @{
+        var pageTitle = ViewData["Title"]?.ToString() ?? "Mining & Industrial Training";
+        var pageDescription = ViewData["Description"]?.ToString()
+            ?? "Neoore Training Solutions — 100% black female-owned, Level 1 B-BBEE professional training provider in Musina, Limpopo. Lift trucks, cranes, earthmoving equipment and professional driving training.";
+        var canonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}";
+        var ogImage = $"{Context.Request.Scheme}://{Context.Request.Host}/images/neoore-logo.png";
+        var fullTitle = pageTitle.Contains("Neoore") ? pageTitle : $"{pageTitle} | Neoore Training Solutions";
+    }
+
+    <title>@fullTitle</title>
+    <meta name="description" content="@pageDescription" />
+    <meta name="author" content="Neoore Training Solutions (Pty) Ltd" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="@canonicalUrl" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Neoore Training Solutions" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@pageDescription" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:image" content="@ogImage" />
+    <meta property="og:locale" content="en_ZA" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@fullTitle" />
+    <meta name="twitter:description" content="@pageDescription" />
+    <meta name="twitter:image" content="@ogImage" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/favicon/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/neoore-branding.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/neoore-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/neoore-home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/neoore-pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/neoore-contact.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="neoore-header" id="neooreHeader">
+        <div class="neoore-container neoore-header-inner">
+
+            <!-- Logo -->
+            <a href="/" class="neoore-logo" aria-label="Neoore Training Solutions Home">
+                <img src="~/images/neoore-logo.jpg" alt="Neoore Training Solutions logo" />
+            </a>
+
+            <!-- Mobile hamburger -->
+            <button class="neoore-nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation -->
+            <nav class="neoore-nav" id="neooreNav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="/" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">Home</a></li>
+                    <li><a href="/about" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")">About</a></li>
+                    <li><a href="/training" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Training" ? "active" : "")">Training</a></li>
+                    <li><a href="/specialisation" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Specialisation" ? "active" : "")">Specialisation</a></li>
+                    <li><a href="/contact" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "active" : "")">Contact</a></li>
+                </ul>
+                <a href="/contact" class="neoore-btn neoore-btn-primary neoore-nav-cta">Request Information</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ============ MAIN ============ -->
+    <main id="mainContent">
+        @RenderBody()
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="neoore-footer">
+        <div class="neoore-container">
+            <div class="neoore-footer-grid">
+
+                <!-- Column 1: Brand -->
+                <div class="neoore-footer-col">
+                    <img src="~/images/neoore-logo.jpg" alt="Neoore Training Solutions" class="neoore-footer-logo" />
+                    <p class="neoore-footer-tagline">We direct and lead your path to excellence.</p>
+                    <p class="neoore-footer-desc">
+                        100% black female-owned, Level 1 B-BBEE professional training provider serving the mining and industrial sectors from Musina, Limpopo.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="neoore-footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="neoore-footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/training">Training Services</a></li>
+                        <li><a href="/specialisation">Specialisation</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Training -->
+                <div class="neoore-footer-col">
+                    <h4>Our Training</h4>
+                    <ul class="neoore-footer-links">
+                        <li><a href="/training#lift-trucks">Lift Trucks Operation</a></li>
+                        <li><a href="/training#cranes">Cranes Safety Training</a></li>
+                        <li><a href="/training#earthmoving">Earthmoving Equipment</a></li>
+                        <li><a href="/training#driving">Professional Driving</a></li>
+                        <li><a href="/training#custom">Custom Training Packages</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div class="neoore-footer-col">
+                    <h4>Get in Touch</h4>
+                    <ul class="neoore-footer-contact">
+                        <li>
+                            <span class="neoore-footer-icon"></span>
+                            <span>No 15 Jordan Street<br />Blakiesdorp<br />Musina, Limpopo 0900<br />South Africa</span>
+                        </li>
+                        <li>
+                            <span class="neoore-footer-icon"></span>
+                            <a href="tel:+2763001060">063 001 060</a>
+                        </li>
+                        <li>
+                            <span class="neoore-footer-icon"></span>
+                            <a href="mailto:neoorets@gmail.com">neoorets@gmail.com</a>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/2763001060?text=Hello%20Neoore%20Training%20Solutions%2C%20I%20would%20like%20more%20information%20about%20your%20training%20services."
+                       class="neoore-btn neoore-btn-whatsapp neoore-footer-wa"
+                       target="_blank" rel="noopener">
+                        WhatsApp Us
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="neoore-footer-bottom">
+                <p>&copy; @DateTime.Now.Year Neoore Training Solutions (Pty) Ltd. All rights reserved.</p>
+                <ul class="neoore-footer-legal">
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ MOBILE STICKY CTA BAR ============ -->
+    <div class="neoore-mobile-cta">
+        <a href="tel:+2763001060" class="neoore-mobile-cta-btn neoore-mobile-cta-call">
+            <span></span> Call
+        </a>
+        <a href="https://wa.me/2763001060?text=Hello%20Neoore%20Training%20Solutions%2C%20I%20would%20like%20more%20information%20about%20your%20training%20services."
+           class="neoore-mobile-cta-btn neoore-mobile-cta-wa"
+           target="_blank" rel="noopener">
+            <span></span> WhatsApp
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/neoore-nav.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

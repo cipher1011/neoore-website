@@ -1,0 +1,361 @@
+﻿/* ============================================================
+   NEOORE — CONTACT PAGE
+   ============================================================ */
+
+/* Page hero variant */
+.neoore-page-hero-contact {
+    background-image: url('/images/page-hero.avif');
+}
+
+/* ============ CONTACT METHODS STRIP ============ */
+.neoore-contact-methods {
+    background-color: var(--neoore-offwhite);
+    padding: 0;
+    margin-top: -60px;
+    position: relative;
+    z-index: 5;
+    padding-bottom: var(--space-md);
+}
+
+.neoore-contact-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    background-color: var(--neoore-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2rem;
+}
+
+.neoore-contact-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem 0.75rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+    .neoore-contact-method:hover {
+        background-color: var(--neoore-offwhite);
+        transform: translateY(-4px);
+        color: inherit;
+    }
+
+.neoore-contact-method-static {
+    cursor: default;
+}
+
+    .neoore-contact-method-static:hover {
+        transform: none;
+    }
+
+.neoore-contact-method-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--neoore-white);
+    margin-bottom: 0.75rem;
+}
+
+.neoore-cm-wa {
+    background-color: #25D366;
+}
+
+.neoore-cm-call {
+    background-color: var(--neoore-navy);
+}
+
+.neoore-cm-email {
+    background-color: var(--neoore-red);
+}
+
+.neoore-cm-loc {
+    background-color: var(--neoore-midgrey);
+}
+
+.neoore-contact-method h3 {
+    font-size: 1rem;
+    color: var(--neoore-navy);
+    margin-bottom: 0.15rem;
+}
+
+.neoore-contact-method p {
+    font-size: 0.8rem;
+    color: var(--neoore-midgrey);
+    margin: 0 0 0.35rem;
+}
+
+.neoore-contact-method-value {
+    font-family: var(--neoore-font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--neoore-navy);
+}
+
+@media (max-width: 991px) {
+    .neoore-contact-methods {
+        margin-top: -30px;
+    }
+
+    .neoore-contact-methods-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .neoore-contact-methods-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+}
+
+/* ============ CONTACT GRID (info + form) ============ */
+.neoore-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.neoore-contact-info p {
+    font-size: 1.02rem;
+    color: var(--neoore-darkgrey);
+    line-height: 1.7;
+}
+
+.neoore-contact-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+
+    .neoore-contact-info-list li {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--neoore-lightgrey);
+    }
+
+        .neoore-contact-info-list li:last-child {
+            border-bottom: none;
+        }
+
+.neoore-contact-info-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background-color: var(--neoore-offwhite);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.neoore-contact-info-list strong {
+    display: block;
+    color: var(--neoore-navy);
+    font-family: var(--neoore-font-heading);
+    font-size: 0.98rem;
+    margin-bottom: 0.15rem;
+}
+
+.neoore-contact-info-list span {
+    display: block;
+    color: var(--neoore-midgrey);
+    font-size: 0.88rem;
+}
+
+.neoore-contact-privacy-note {
+    background-color: var(--neoore-offwhite);
+    border-left: 4px solid var(--neoore-navy);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    color: var(--neoore-darkgrey);
+    line-height: 1.6;
+}
+
+    .neoore-contact-privacy-note a {
+        color: var(--neoore-red);
+        font-weight: 600;
+    }
+
+@media (max-width: 991px) {
+    .neoore-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ============ FORM ============ */
+.neoore-contact-form-wrap {
+    background-color: var(--neoore-white);
+    border: 1px solid var(--neoore-lightgrey);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.neoore-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.neoore-form-group {
+    margin-bottom: 1.25rem;
+}
+
+    .neoore-form-group label {
+        display: block;
+        font-family: var(--neoore-font-heading);
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--neoore-navy);
+        margin-bottom: 0.4rem;
+    }
+
+    .neoore-form-group .req {
+        color: var(--neoore-red);
+    }
+
+.neoore-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--neoore-font-body);
+    font-size: 0.95rem;
+    color: var(--neoore-charcoal);
+    background-color: var(--neoore-white);
+    border: 1.5px solid var(--neoore-lightgrey);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+    box-sizing: border-box;
+}
+
+    .neoore-input:focus {
+        border-color: var(--neoore-navy);
+        box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.1);
+    }
+
+    .neoore-input.input-validation-error {
+        border-color: var(--neoore-red);
+        background-color: #FFF5F6;
+    }
+
+.neoore-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.neoore-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230B2545' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 12px;
+    padding-right: 2.5rem;
+}
+
+.neoore-field-error {
+    display: block;
+    color: var(--neoore-red);
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+    font-weight: 500;
+}
+
+.neoore-form-required-note {
+    font-size: 0.82rem;
+    color: var(--neoore-midgrey);
+    margin-bottom: 1.25rem;
+}
+
+    .neoore-form-required-note .req {
+        color: var(--neoore-red);
+        font-weight: 700;
+    }
+
+.neoore-btn-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 767px) {
+    .neoore-contact-form-wrap {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .neoore-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* ============ HONEYPOT (hidden) ============ */
+.neoore-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ============ ALERTS ============ */
+.neoore-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.neoore-alert-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--neoore-white);
+}
+
+.neoore-alert-success {
+    background-color: #ECFDF5;
+    border-left: 4px solid var(--neoore-success);
+    color: #065F46;
+}
+
+    .neoore-alert-success .neoore-alert-icon {
+        background-color: var(--neoore-success);
+    }
+
+.neoore-alert-error {
+    background-color: #FEF2F2;
+    border-left: 4px solid var(--neoore-danger);
+    color: #991B1B;
+}
+
+    .neoore-alert-error .neoore-alert-icon {
+        background-color: var(--neoore-danger);
+    }

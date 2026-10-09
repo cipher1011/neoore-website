@@ -1,0 +1,231 @@
+﻿@model NeooreWebsite.ViewModels.ContactViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- ============================================================
+     PAGE HERO
+     ============================================================ -->
+<section class="neoore-page-hero neoore-page-hero-contact">
+    <div class="neoore-page-hero-overlay"></div>
+    <div class="neoore-container neoore-page-hero-content">
+        <span class="neoore-page-hero-badge">Get in Touch</span>
+        <h1>Let's Talk About Your Training Needs</h1>
+        <p>WhatsApp, email or send us an enquiry — we'll get back to you shortly.</p>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT METHODS STRIP
+     ============================================================ -->
+<section class="neoore-contact-methods">
+    <div class="neoore-container">
+        <div class="neoore-contact-methods-grid">
+
+            <a href="https://wa.me/2763001060?text=Hello%20Neoore%20Training%20Solutions%2C%20I%20would%20like%20more%20information%20about%20your%20training%20services."
+               class="neoore-contact-method"
+               target="_blank" rel="noopener">
+                <div class="neoore-contact-method-icon neoore-cm-wa">💬</div>
+                <h3>WhatsApp</h3>
+                <p>Fastest response</p>
+                <span class="neoore-contact-method-value">063 001 060</span>
+            </a>
+
+            <a href="tel:+2763001060" class="neoore-contact-method">
+                <div class="neoore-contact-method-icon neoore-cm-call">📞</div>
+                <h3>Call Us</h3>
+                <p>Mon–Fri, business hours</p>
+                <span class="neoore-contact-method-value">063 001 060</span>
+            </a>
+
+            <a href="mailto:neoorets@gmail.com" class="neoore-contact-method">
+                <div class="neoore-contact-method-icon neoore-cm-email">✉️</div>
+                <h3>Email</h3>
+                <p>Detailed enquiries</p>
+                <span class="neoore-contact-method-value">neoorets@gmail.com</span>
+            </a>
+
+            <div class="neoore-contact-method neoore-contact-method-static">
+                <div class="neoore-contact-method-icon neoore-cm-loc">📍</div>
+                <h3>Location</h3>
+                <p>Based in</p>
+                <span class="neoore-contact-method-value">No 15 Jordan Street<br />Blakiesdorp<br />Musina, Limpopo 0900<br />South Africa</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CONTACT FORM + INFO
+     ============================================================ -->
+<section class="neoore-section">
+    <div class="neoore-container">
+        <div class="neoore-contact-grid">
+
+            <!-- Left: info -->
+            <div class="neoore-contact-info">
+                <div class="neoore-section-title neoore-section-title-left">
+                    <div class="accent-bar"></div>
+                    <h2>Send Us an Enquiry</h2>
+                </div>
+                <p>
+                    Tell us about your team, your site and the training you need.
+                    We'll respond with the right course options, availability and a quote.
+                </p>
+
+                <ul class="neoore-contact-info-list">
+                    <li>
+                        <span class="neoore-contact-info-icon">🏢</span>
+                        <div>
+                            <strong>Neoore Training Solutions (Pty) Ltd</strong>
+                            <span>100% black female-owned · Level 1 B-BBEE</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="neoore-contact-info-icon">📍</span>
+                        <div>
+                            <strong>No 15 Jordan Street<br />Blakiesdorp<br />Musina, Limpopo 0900<br /></strong>
+                            <span>South Africa</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="neoore-contact-info-icon">📞</span>
+                        <div>
+                            <strong>063 001 060</strong>
+                            <span>Phone &amp; WhatsApp</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="neoore-contact-info-icon">✉️</span>
+                        <div>
+                            <strong>neoorets@gmail.com</strong>
+                            <span>Email enquiries</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="neoore-contact-privacy-note">
+                    <strong>Privacy:</strong> We only use your details to respond to your enquiry.
+                    We do not sell or share your information. See our
+                    <a href="/privacy">privacy policy</a>.
+                </div>
+            </div>
+
+            <!-- Right: form -->
+            <div class="neoore-contact-form-wrap">
+
+                @if (TempData["ContactSuccess"] != null)
+                {
+                    <div class="neoore-alert neoore-alert-success" role="status">
+                        <span class="neoore-alert-icon">✔</span>
+                        <span>@TempData["ContactSuccess"]</span>
+                    </div>
+                }
+                @if (TempData["ContactError"] != null)
+                {
+                    <div class="neoore-alert neoore-alert-error" role="alert">
+                        <span class="neoore-alert-icon">!</span>
+                        <span>@TempData["ContactError"]</span>
+                    </div>
+                }
+
+                <form asp-controller="Contact" asp-action="Index" method="post" class="neoore-contact-form" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <!-- Honeypot (hidden from humans, visible to bots) -->
+                    <div class="neoore-honeypot" aria-hidden="true">
+                        <label asp-for="Website">Website</label>
+                        <input asp-for="Website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div class="neoore-form-row">
+                        <div class="neoore-form-group">
+                            <label asp-for="Name">Full Name <span class="req">*</span></label>
+                            <input asp-for="Name" class="neoore-input" placeholder="e.g. Thabo Mokoena" />
+                            <span asp-validation-for="Name" class="neoore-field-error"></span>
+                        </div>
+
+                        <div class="neoore-form-group">
+                            <label asp-for="Company">Company <span class="req">*</span></label>
+                            <input asp-for="Company" class="neoore-input" placeholder="e.g. Musina Mining Ltd" />
+                            <span asp-validation-for="Company" class="neoore-field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="neoore-form-row">
+                        <div class="neoore-form-group">
+                            <label asp-for="Phone">Phone Number <span class="req">*</span></label>
+                            <input asp-for="Phone" class="neoore-input" placeholder="e.g. 063 001 060" />
+                            <span asp-validation-for="Phone" class="neoore-field-error"></span>
+                        </div>
+
+                        <div class="neoore-form-group">
+                            <label asp-for="Email">Email Address <span class="req">*</span></label>
+                            <input asp-for="Email" class="neoore-input" placeholder="e.g. you@company.co.za" />
+                            <span asp-validation-for="Email" class="neoore-field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="neoore-form-group">
+                        <label asp-for="ServiceOfInterest">Training / Service of Interest <span class="req">*</span></label>
+                        <select asp-for="ServiceOfInterest" class="neoore-input neoore-select">
+                            <option value="">— Please select —</option>
+                            <option value="Lift Trucks Operation">Lift Trucks Operation</option>
+                            <option value="Cranes Safety Training">Cranes Safety Training</option>
+                            <option value="Earthmoving Equipment Skills">Earthmoving Equipment Skills</option>
+                            <option value="Professional Driving Courses">Professional Driving Courses</option>
+                            <option value="Health & Safety Protocols">Health &amp; Safety Protocols</option>
+                            <option value="Mining Specific Training">Mining Specific Training</option>
+                            <option value="Electrical & Mechanical Skills">Electrical &amp; Mechanical Skills</option>
+                            <option value="Custom Training Package">Custom Training Package</option>
+                            <option value="General Enquiry">General Enquiry</option>
+                        </select>
+                        <span asp-validation-for="ServiceOfInterest" class="neoore-field-error"></span>
+                    </div>
+
+                    <div class="neoore-form-group">
+                        <label asp-for="Message">Message <span class="req">*</span></label>
+                        <textarea asp-for="Message" class="neoore-input neoore-textarea" rows="5"
+                                  placeholder="Tell us about your team, site, and the training you need..."></textarea>
+                        <span asp-validation-for="Message" class="neoore-field-error"></span>
+                    </div>
+
+                    <p class="neoore-form-required-note">
+                        <span class="req">*</span> Required fields
+                    </p>
+
+                    <button type="submit" class="neoore-btn neoore-btn-primary neoore-btn-submit">
+                        Send Enquiry
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+     ============================================================ -->
+<section class="neoore-cta-banner">
+    <div class="neoore-container">
+        <div class="neoore-cta-banner-inner">
+            <div class="neoore-cta-banner-text">
+                <h2>Prefer to talk right now?</h2>
+                <p>Skip the form and reach us instantly on WhatsApp — we're happy to answer questions directly.</p>
+            </div>
+            <div class="neoore-cta-banner-actions">
+                <a href="https://wa.me/2763001060?text=Hello%20Neoore%20Training%20Solutions%2C%20I%20would%20like%20more%20information%20about%20your%20training%20services."
+                   class="neoore-btn neoore-btn-whatsapp"
+                   target="_blank" rel="noopener">
+                    WhatsApp Us Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

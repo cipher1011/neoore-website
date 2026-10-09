@@ -1,0 +1,395 @@
+﻿/* ============================================================
+   NEOORE — LAYOUT: HEADER · NAV · FOOTER
+   ============================================================ */
+
+/* ============ HEADER ============ */
+.neoore-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--neoore-white);
+    box-shadow: 0 2px 12px rgba(11, 37, 69, 0.08);
+    transition: box-shadow var(--transition-base);
+}
+
+    .neoore-header.scrolled {
+        box-shadow: 0 4px 20px rgba(11, 37, 69, 0.15);
+    }
+
+.neoore-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+}
+
+.neoore-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+    .neoore-logo img {
+        height: 56px;
+        width: auto;
+        display: block;
+    }
+
+/* ============ NAV ============ */
+.neoore-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+    .neoore-nav ul {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .neoore-nav ul li a {
+            font-family: var(--neoore-font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--neoore-navy);
+            text-decoration: none;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color var(--transition-fast);
+        }
+
+            .neoore-nav ul li a::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 3px;
+                background-color: var(--neoore-red);
+                transition: width var(--transition-base);
+                border-radius: 2px;
+            }
+
+            .neoore-nav ul li a:hover,
+            .neoore-nav ul li a.active {
+                color: var(--neoore-red);
+            }
+
+                .neoore-nav ul li a:hover::after,
+                .neoore-nav ul li a.active::after {
+                    width: 100%;
+                }
+
+.neoore-nav-cta {
+    padding: 0.65rem 1.4rem;
+    font-size: 0.9rem;
+}
+
+/* ============ MOBILE HAMBURGER ============ */
+.neoore-nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
+}
+
+    .neoore-nav-toggle span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--neoore-navy);
+        border-radius: 2px;
+        transition: all var(--transition-base);
+    }
+
+    .neoore-nav-toggle.open span:nth-child(1) {
+        transform: translateY(10.5px) rotate(45deg);
+    }
+
+    .neoore-nav-toggle.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .neoore-nav-toggle.open span:nth-child(3) {
+        transform: translateY(-10.5px) rotate(-45deg);
+    }
+
+/* ============ MOBILE NAV ============ */
+@media (max-width: 991px) {
+    .neoore-nav-toggle {
+        display: flex;
+    }
+
+    .neoore-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 340px;
+        height: 100vh;
+        background-color: var(--neoore-white);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 6rem 2rem 2rem;
+        gap: 2rem;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+        transition: right var(--transition-base);
+        overflow-y: auto;
+    }
+
+        .neoore-nav.open {
+            right: 0;
+        }
+
+        .neoore-nav ul {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            width: 100%;
+        }
+
+            .neoore-nav ul li {
+                width: 100%;
+                border-bottom: 1px solid var(--neoore-lightgrey);
+            }
+
+                .neoore-nav ul li a {
+                    display: block;
+                    padding: 1rem 0;
+                    font-size: 1.05rem;
+                    width: 100%;
+                }
+
+                    .neoore-nav ul li a::after {
+                        display: none;
+                    }
+
+    .neoore-nav-cta {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Dim overlay when mobile nav open */
+    .neoore-nav-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 37, 69, 0.5);
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition-base);
+    }
+
+        .neoore-nav-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+}
+
+/* ============ FOOTER ============ */
+.neoore-footer {
+    background-color: var(--neoore-navy);
+    color: rgba(255, 255, 255, 0.8);
+    padding: var(--space-lg) 0 var(--space-md);
+    margin-top: auto;
+}
+
+.neoore-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.neoore-footer-logo {
+    height: 60px;
+    width: auto;
+    margin-bottom: 1rem;
+    /* If logo is dark on navy, you may need a light version or a white background chip */
+    background: var(--neoore-white);
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+}
+
+.neoore-footer-tagline {
+    font-family: var(--neoore-font-heading);
+    color: var(--neoore-white);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-style: italic;
+}
+
+.neoore-footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+.neoore-footer-col h4 {
+    color: var(--neoore-white);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+    .neoore-footer-col h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 32px;
+        height: 3px;
+        background-color: var(--neoore-red);
+        border-radius: 2px;
+    }
+
+.neoore-footer-links,
+.neoore-footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .neoore-footer-links li,
+    .neoore-footer-contact li {
+        margin-bottom: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .neoore-footer-links a,
+    .neoore-footer-contact a {
+        color: rgba(255, 255, 255, 0.75);
+        transition: color var(--transition-fast);
+    }
+
+        .neoore-footer-links a:hover,
+        .neoore-footer-contact a:hover {
+            color: var(--neoore-red-light);
+        }
+
+    .neoore-footer-contact li {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+.neoore-footer-icon {
+    flex-shrink: 0;
+}
+
+.neoore-footer-wa {
+    margin-top: 1rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.neoore-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+    .neoore-footer-bottom p {
+        margin: 0;
+        color: inherit;
+    }
+
+.neoore-footer-legal {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .neoore-footer-legal a {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+        .neoore-footer-legal a:hover {
+            color: var(--neoore-white);
+        }
+
+/* ============ MOBILE STICKY CTA ============ */
+.neoore-mobile-cta {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: var(--neoore-white);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
+    padding: 0.5rem;
+    gap: 0.5rem;
+}
+
+.neoore-mobile-cta-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.9rem 0.5rem;
+    border-radius: var(--radius-md);
+    font-family: var(--neoore-font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--neoore-white);
+}
+
+.neoore-mobile-cta-call {
+    background-color: var(--neoore-navy);
+}
+
+.neoore-mobile-cta-wa {
+    background-color: #25D366;
+}
+
+@media (max-width: 991px) {
+    .neoore-mobile-cta {
+        display: flex;
+    }
+
+    body {
+        padding-bottom: 72px; /* space for sticky bar */
+    }
+
+    .neoore-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .neoore-footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neoore-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
